@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Izyan"/>
+    <meta name="keywords" content="Life Analytics, Izyan's Corner"/>
+    <meta name="description" content="Life Analytics for Izyan's Corner"/>
+    <meta name="revised" content="2026-02-15">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izyan's Corner | Life Analytics</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: "Segoe UI", sans-serif; 
+        }
+
+        body {
+            background: linear-gradient(135deg, #6274e7 0%, #81d5f9 100%);
+            min-height: 100vh;
+            color: #1f2937;
+            padding-bottom: 50px;
+        }
+
+        .top_header {
+            height: 80px;
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+        }
+
+        .logo h1 { 
+            font-size: 2rem; 
+            font-weight: bold; 
+        }
+
+        .nav_button, .analyze_button {
+            background: linear-gradient(to right, #5c7cfa, #74c0fc);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+            text-decoration: none;
+        }
+
+        .nav_button { 
+            padding: 12px 20px; 
+            font-size: 0.9rem; 
+            font-style: italic; 
+        }
+
+        .main_section {
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .analysis_card {
+            background: white;
+            width: 100%;
+            max-width: 800px;
+            padding: 60px;
+            border-radius: 30px;
+            border: 2px solid black;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .title { 
+            font-size: 3.5rem; 
+            margin-bottom: 20px; 
+        }
+        
+        .subtitle { 
+            font-size: 1.2rem; 
+            color: #4b5563; 
+            margin-bottom: 40px; 
+        }
+
+        .input_group {
+            position: relative;
+            max-width: 400px;
+            margin: 0 auto 40px auto;
+        }
+
+        .date_input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid black;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .analyze_button { 
+            padding: 15px 40px; 
+            font-size: 1.2rem; 
+            display: inline-block; 
+        }
+
+        .analyze_button:hover { 
+            transform: scale(1.05); 
+            filter: brightness(1.1); 
+        }
+
+        .stats_grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .stat_item {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .stat_icon { 
+            font-size: 2.5rem; 
+            margin-bottom: 10px; 
+        }
+
+        .stat_label { 
+            font-size: 0.8rem; 
+            color: #64748b; 
+            text-transform: uppercase; 
+            font-weight: bold; 
+        }
+
+        .stat_value { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            color: #1e293b; 
+            margin-top: 5px; 
+        }
+        
+        .time_elapsed_banner {
+            background: #eff6ff;
+            border: 2px dashed #3b82f6;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top_header">
+        <a href="home.html" class="nav_button">Back to Dashboard</a>
+        <div class="logo">
+            <span class="icon" style="font-size: 36px;">📊</span>
+            <h1>Life Analytics</h1>
+        </div>
+        <div style="width: 140px;"></div> 
+    </header>
+
+    <main class="main_section">
+        <div class="analysis_card" id="input_card">
+            <h2 class="title">Analyze your Life!</h2>
+            <p class="subtitle">Enter your birth date to see your biological journey.</p>
+            
+            <div class="input_group">
+                <input type="date" class="date_input" id="birth_date">
+            </div>
+
+            <button class="analyze_button" onclick="startAnalysis()">Start Analyzing</button>
+        </div>
+
+        <div class="analysis_card" id="results_card" style="display: none; max-width: 1100px;">
+            <h2 class="title" style="font-size: 2.5rem;">Results for Your Journey</h2>
+            
+            <div class="time_elapsed_banner" id="time_summary"></div>
+
+            <div class="stats_grid" id="stats_display"></div>
+            
+            <button class="analyze_button" style="margin-top: 40px; background: #64748b;" onclick="resetAnalysis()">Try Another Date</button>
+        </div>
+    </main>
+
+    <script>
+        function startAnalysis() {
+            var dateInput = document.getElementById("birth_date");
+            var dateValue = dateInput.value;
+            
+            if (dateValue === "") {
+                alert("Please select a date from the calendar!");
+                return;
+            }
+
+            var birthDate = new Date(dateValue);
+            var today = new Date();
+
+            if (birthDate > today) {
+                alert("The date cannot be in the future!");
+                return;
+            }
+
+            var diffInMs = today - birthDate;
+            var totalDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+            var totalWeeks = Math.floor(totalDays / 7);
+            var totalMonths = (today.getFullYear() - birthDate.getFullYear()) * 12 + (today.getMonth() - birthDate.getMonth());
+            var totalMinutes = totalDays * 24 * 60;
+
+            var breaths = totalMinutes * 16;
+            var heartbeats = totalMinutes * 72;
+            var blinks = totalMinutes * 15;
+            var hoursSlept = totalDays * 8;
+            var skinShed = (totalDays / 30) * 35;
+            var hairGrowth = (totalDays / 30) * 1.25;
+            var waterDrank = totalDays * 2;
+            var dreamsHad = totalDays * 4;
+
+            var summaryText = "It has been " + totalMonths + " months and " + totalDays + " days since you were born.";
+            document.getElementById("time_summary").innerText = summaryText;
+
+            document.getElementById("input_card").style.display = "none";
+            document.getElementById("results_card").style.display = "block";
+
+            var display = document.getElementById("stats_display");
+            display.innerHTML = ""; 
+
+            var lifeData = [
+                { label: "Total Weeks", val: totalWeeks, icon: "🗓️" },
+                { label: "Breaths", val: breaths, icon: "🌬️" },
+                { label: "Heartbeats", val: heartbeats, icon: "❤️" },
+                { label: "Blinks", val: blinks, icon: "👁️" },
+                { label: "Hours Slept", val: hoursSlept, icon: "😴" },
+                { label: "Dreams Had", val: dreamsHad, icon: "💭" },
+                { label: "Water Drank", val: waterDrank.toLocaleString() + " L", icon: "💧" },
+                { label: "Hair Grown", val: hairGrowth.toFixed(1) + " cm", icon: "💇" },
+                { label: "Skin Shed", val: skinShed.toFixed(0) + " g", icon: "🧴" }
+            ];
+
+            lifeData.forEach(function(item) {
+                var valueString = "";
+                if (typeof item.val === "number") {
+                    valueString = item.val.toLocaleString();
+                } else {
+                    valueString = item.val;
+                }
+
+                display.innerHTML += "<div class=\"stat_item\">" +
+                    "<div class=\"stat_icon\">" + item.icon + "</div>" +
+                    "<div class=\"stat_label\">" + item.label + "</div>" +
+                    "<div class=\"stat_value\">" + valueString + "</div>" +
+                "</div>";
+            });
+        }
+
+        function resetAnalysis() {
+            document.getElementById("results_card").style.display = "none";
+            document.getElementById("input_card").style.display = "block";
+        }
+    </script>
+</body>
+</html>

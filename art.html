@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Izyan"/>
+    <meta name="keywords" content="Art Gallery, Izyan's Corner"/>
+    <meta name="description" content="Art Gallery for Izyan's Corner"/>
+    <meta name="revised" content="2026-02-15">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izyan's Corner | Art Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background-color: #f5f5f0;
+        }
+
+        header {
+            background-color: white;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .back_button {
+            background-color: #7d8a7d;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none; 
+            font-style: italic;
+            font-size: 14px;
+        }
+
+        h1 {
+            font-size: 40px;
+            text-align: center;
+            flex: 1;
+            color: #333;
+        }
+
+        .filter_nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .filter_button {
+            padding: 12px 40px;
+            font-size: 16px;
+            border: 2px solid #00b8d4;
+            background-color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .filter_button.active {
+            background-color: #00b8d4;
+            color: white;
+        }
+
+        .gallery_container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 50px;
+            background-color: #7d8a7d;
+        }
+
+        .art_card {
+            background-color: white;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .art_card:hover {
+            transform: scale(1.02);
+        }
+
+        .hide_card {
+            display: none;
+        }
+
+        .art_card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .art_info {
+            padding: 20px;
+        }
+
+        .art_info h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .art_info p {
+            color: #d63447;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="home.html" class="back_button">Back to Dashboard</a>
+        <h1>Virtual Art Gallery</h1>
+    </header>
+
+    <nav class="filter_nav">
+        <button class="filter_button active" onclick="runFilter('all', this)">All</button>
+        <button class="filter_button" onclick="runFilter('classic', this)">Classic</button>
+        <button class="filter_button" onclick="runFilter('modern', this)">Modern</button>
+        <button class="filter_button" onclick="runFilter('contemporary', this)">Contemporary</button>
+    </nav>
+
+    <main class="gallery_container">
+        
+        <div class="art_card classic">
+            <img src="../Images/starry-night.jpg" alt="Starry Night">
+            <div class="art_info">
+                <h3>Starry Night</h3>
+                <p>Vincent van Gogh</p>
+            </div>
+        </div>
+
+        <div class="art_card classic">
+            <img src="../Images/great-wave.jpg" alt="The Great Wave">
+            <div class="art_info">
+                <h3>The Great Wave off Kanagawa</h3>
+                <p>Katsushika Hokusai</p>
+            </div>
+        </div>
+
+        <div class="art_card classic">
+            <img src="../Images/mona-lisa.jpg" alt="Mona Lisa">
+            <div class="art_info">
+                <h3>Mona Lisa</h3>
+                <p>Leonardo da Vinci</p>
+            </div>
+        </div>
+
+        <div class="art_card classic">
+            <img src="../Images/water-lilies.jpg" alt="Water Lilies">
+            <div class="art_info">
+                <h3>Water Lilies</h3>
+                <p>Claude Monet</p>
+            </div>
+        </div>
+
+        <div class="art_card modern">
+            <img src="../Images/the-scream.jpg" alt="The Scream">
+            <div class="art_info">
+                <h3>The Scream</h3>
+                <p>Edvard Munch</p>
+            </div>
+        </div>
+
+        <div class="art_card modern">
+            <img src="../Images/guernica.jpg" alt="Guernica">
+            <div class="art_info">
+                <h3>Guernica</h3>
+                <p>Pablo Picasso</p>
+            </div>
+        </div>
+
+        <div class="art_card modern">
+            <img src="../Images/son-of-man.jpg" alt="The Son of Man">
+            <div class="art_info">
+                <h3>The Son of Man</h3>
+                <p>René Magritte</p>
+            </div>
+        </div>
+
+        <div class="art_card modern">
+            <img src="../Images/composition-vii.jpg" alt="Composition VII">
+            <div class="art_info">
+                <h3>Composition VII</h3>
+                <p>Wassily Kandinsky</p>
+            </div>
+        </div>
+
+        <div class="art_card contemporary">
+            <img src="../Images/girl-with-balloon.jpg" alt="Girl with Balloon">
+            <div class="art_info">
+                <h3>Girl with Balloon</h3>
+                <p>Banksy</p>
+            </div>
+        </div>
+
+        <div class="art_card contemporary">
+            <img src="../Images/soup-cans.jpg" alt="Soup Cans">
+            <div class="art_info">
+                <h3>Campbell's Soup Cans</h3>
+                <p>Andy Warhol</p>
+            </div>
+        </div>
+
+        <div class="art_card contemporary">
+            <img src="../Images/tuttomondo.jpg" alt="Tuttomondo">
+            <div class="art_info">
+                <h3>Tuttomondo</h3>
+                <p>Keith Haring</p>
+            </div>
+        </div>
+
+        <div class="art_card contemporary">
+            <img src="../Images/dots.jpg" alt="Dots Obsession">
+            <div class="art_info">
+                <h3>Dots Obsession</h3>
+                <p>Yayoi Kusama</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function runFilter(category, clickedButton) {
+            var allButtons = document.getElementsByClassName("filter_button");
+            for (var i = 0; i < allButtons.length; i++) {
+                allButtons[i].classList.remove("active");
+            }
+
+            clickedButton.classList.add("active");
+
+            var allCards = document.getElementsByClassName("art_card");
+            for (var j = 0; j < allCards.length; j++) {
+                var currentCard = allCards[j];
+
+                if (category === "all") {
+                    currentCard.classList.remove("hide_card");
+                } else {
+                    if (currentCard.classList.contains(category)) {
+                        currentCard.classList.remove("hide_card");
+                    } else {
+                        currentCard.classList.add("hide_card");
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>

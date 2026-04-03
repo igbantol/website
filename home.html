@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Izyan"/>
+    <meta name="keywords" content="Dashboard, Home, Izyan's Corner"/>
+    <meta name="description" content="A dashboard for Izyan's Corner"/>
+    <meta name="revised" content="2026-02-15">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izyan's Corner | Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #5b7cff, #8b5cf6, #ec4899);
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background-color: white;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .emoji { font-size: 32px; }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .user_section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user_profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user_avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c2cbea, #3b82f6);
+            border: 3px solid #fff;
+            position: relative;
+        }
+
+        .user_avatar::after {
+            content: '👤';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+        }
+
+        .sign_out_button {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .sign_out_button:hover { 
+            transform: scale(1.05); 
+        }
+
+        main { 
+            padding: 60px; 
+        }
+
+        .welcome_section {
+            text-align: center;
+            color: white;
+            margin-bottom: 80px;
+        }
+
+        .welcome_section h2 {
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .welcome_subtitle {
+            font-size: 18px;
+            font-style: italic;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cards_container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            border-radius: 20px;
+            overflow: hidden;
+            min-height: 420px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            transition: 0.2s ease;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .card:hover { 
+            transform: translateY(-5px); 
+        }
+
+        .card_art { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url("../Images/art-gallery.jpg"); 
+            background-size: cover; 
+        }
+
+        .card_sea { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url("../Images/under-the-sea.jpg"); 
+            background-size: cover; 
+        }
+
+        .card_money { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url("../Images/money-spend.jpg"); 
+            background-size: cover; 
+        }
+
+        .card_stats { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url("../Images/life-stats.jpg"); 
+            background-size: cover; 
+        }
+
+        .card_content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            color: white;
+        }
+
+        .card_icon { 
+            font-size: 48px; 
+            margin-bottom: 15px; 
+        }
+
+        .card h3 { 
+            font-size: 28px; 
+            margin-bottom: 12px; 
+        }
+
+        .card_description { 
+            font-size: 15px; 
+            line-height: 1.5; 
+            margin-bottom: 20px; 
+            opacity: 0.9; 
+        }
+
+        .card_tags { 
+            display: flex; 
+            gap: 12px; 
+            margin-bottom: 20px; 
+            flex-wrap: wrap; 
+        }
+
+        .tag {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .card_button {
+            display: inline-block;
+            margin-top: auto;
+            text-align: center;
+            text-decoration: none;
+            padding: 14px;
+            background-color: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .card_button:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="emoji">🏠</span>
+            <h1>Izyan's Corner</h1>
+        </div>
+        <div class="user_section">
+            <div class="user_profile">
+                <div class="user_avatar"></div>
+                <span>Izyan</span>
+            </div>
+            <button class="sign_out_button" id="signOutButton">Sign Out</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome_section">
+            <h2>Welcome to the World of Fun!</h2>
+            <p class="welcome_subtitle">Explore art, dive into underwater worlds, manage finances, and track your life journey!</p>
+        </section>
+
+        <section class="cards_container">
+            <div class="card card_art">
+                <div class="card_content">
+                    <div class="card_icon">🎨</div>
+                    <h3>Art Gallery</h3>
+                    <p class="card_description">
+                        Step into a virtual museum of creativity. From classic oil paintings to modern digital masterpieces, explore the beauty and history of art across different eras and cultures around the globe.
+                    </p>
+                    <div class="card_tags">
+                        <span class="tag">12 Artworks</span>
+                        <span class="tag">Global History</span>
+                    </div>
+                    <a href="art.html" class="card_button">Explore Gallery</a>
+                </div>
+            </div>
+
+            <div class="card card_sea">
+                <div class="card_content">
+                    <div class="card_icon">🌊</div>
+                    <h3>Under the Sea</h3>
+                    <p class="card_description">
+                        Plunge into the deep blue and witness the wonders of marine biology. Meet exotic fish, vibrant coral reefs, and mysterious creatures that live in the darkest corners of the ocean floor.
+                    </p>
+                    <div class="card_tags">
+                        <span class="tag">Marine Life</span>
+                        <span class="tag">Ocean Exploration</span>
+                    </div>
+                    <a href="sea.html" class="card_button">Dive In</a>
+                </div>
+            </div>
+
+            <div class="card card_money">
+                <div class="card_content">
+                    <div class="card_icon">💰</div>
+                    <h3>Spend Money</h3>
+                    <p class="card_description">
+                        Take control of your virtual wallet! Learn how to manage a million-dollar balance, make strategic purchases, and build a collection of rare items to increase your digital wealth portfolio.
+                    </p>
+                    <div class="card_tags">
+                        <span class="tag">₱1,000,000</span>
+                        <span class="tag">Wealth Building</span>
+                    </div>
+                    <a href="money.html" class="card_button">Manage Funds</a>
+                </div>
+            </div>
+
+            <div class="card card_stats">
+                <div class="card_content">
+                    <div class="card_icon">📊</div>
+                    <h3>Life Stats</h3>
+                    <p class="card_description">
+                        Ever wondered how much you've lived? See fascinating statistics based on human averages, including heartbeat counts, total blinks, and other amazing facts about the human journey.
+                    </p>
+                    <div class="card_tags">
+                        <span class="tag">Heart Beats</span>
+                        <span class="tag">Analytics</span>
+                    </div>
+                    <a href="life.html" class="card_button">View Analytics</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const signOutButton = document.getElementById('signOutButton');
+
+        signOutButton.addEventListener('click', function() {
+            const confirmLogout = confirm("Are you sure you want to sign out?");
+            if (confirmLogout) {
+                alert("Goodbye, Izyan! Have a wonderful day.");
+                window.location.href = "login.html"; 
+            }
+        });
+    </script>
+</body>
+</html>

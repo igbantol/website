@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Izyan"/>
+    <meta name="keywords" content="Financial Center, Izyan's Corner"/>
+    <meta name="description" content="Financial Center for Izyan's Corner"/>
+    <meta name="revised" content="2026-02-15">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izyan's Corner | Financial Center</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #0891b2, #14b8a6, #84cc16);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: white; 
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .back_button, .balance_badge {
+            background: #14b8a6;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            font-style: italic;
+        }
+
+        .header_title { display: flex; align-items: center; gap: 10px; }
+        .header_title h1 { font-size: 32px; font-weight: 700; color: #1f2937; }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 0 40px;
+        }
+
+        .white_card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 4px solid #14b8a6;
+        }
+
+        .white_card h2 { font-size: 64px; font-weight: 700; margin-bottom: 20px; }
+
+        .filter_group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .filter_button {
+            background: white;
+            color: #0891b2;
+            border: 2px solid #0891b2;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter_button.active { background: #14b8a6; color: white; border-color: #14b8a6; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product_card {
+            background: #f9fafb;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .product_image { font-size: 80px; margin-bottom: 20px; }
+        .product_price { font-size: 24px; font-weight: 700; color: #14b8a6; margin-bottom: 20px; }
+
+        .button_buy {
+            background: linear-gradient(135deg, #14b8a6, #0891b2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .button_sell { background: #ef4444; width: auto; padding: 5px 15px; margin-left: 10px; }
+
+        #inventory_list { text-align: left; list-style: none; margin-top: 20px; max-width: 800px; margin: 20px auto; }
+        #inventory_list li {
+            background: #f1f5f9;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="home.html" class="back_button">Back to Dashboard</a>
+        <div class="header_title">
+            <span style="font-size: 36px;">💰</span>
+            <h1>Financial Center</h1>
+        </div>
+        <div class="balance_badge" id="top_balance">Balance: ₱1,000,000</div>
+    </header>
+
+    <div class="container">
+        <section class="white_card">
+            <h2>Spend Money</h2>
+            <p>Spend your money in any way. Earn money by either investing, or asking people</p>
+            <div style="display: flex; justify-content: center; gap: 30px; margin-top: 20px;">
+                <button class="button_buy" style="width: auto; padding: 15px 40px;">Start Spending</button>
+                <div class="balance_badge" id="mid_balance" style="padding: 15px 40px;">Balance: ₱1,000,000</div>
+            </div>
+        </section>
+
+        <section class="white_card">
+            <div style="display:flex; justify-content:center; align-items:center; gap:20px; margin-bottom:30px;">
+                <span style="font-size: 50px;">🛍️</span>
+                <h2>Virtual Shopping Mall</h2>
+            </div>
+
+            <div class="filter_group">
+                <button class="filter_button active" onclick="filterMall('all', this)">All</button>
+                <button class="filter_button" onclick="filterMall('tech', this)">Tech</button>
+                <button class="filter_button" onclick="filterMall('luxury', this)">Luxury</button>
+                <button class="filter_button" onclick="filterMall('necessities', this)">Necessities</button>
+            </div>
+
+            <div class="grid" id="mall_display"></div>
+        </section>
+
+        <section class="white_card">
+            <h2>📈 Invest in Stocks</h2>
+            <p>Stock prices fluctuate randomly every 3 seconds.</p>
+            <div class="grid" id="stock_display"></div>
+        </section>
+
+        <section class="white_card">
+            <h2>🎒 My Inventory</h2>
+            <ul id="inventory_list"></ul>
+        </section>
+    </div>
+
+    <script>
+        var balance = 1000000;
+        var inventory = [];
+
+        var mallData = [
+            { name: "Laptop", price: 45000, emoji: "💻", cat: "tech" },
+            { name: "Smartphone", price: 35000, emoji: "📱", cat: "tech" },
+            { name: "Gaming PC", price: 85000, emoji: "🖥️", cat: "tech" },
+            { name: "Smart Watch", price: 15000, emoji: "⌚", cat: "tech" },
+            { name: "Designer Bag", price: 120000, emoji: "👜", cat: "luxury" },
+            { name: "Luxury Watch", price: 250000, emoji: "⌚", cat: "luxury" },
+            { name: "Supercar", price: 5000000, emoji: "🏎️", cat: "luxury" },
+            { name: "Gold Chain", price: 300000, emoji: "⛓️", cat: "luxury" },
+            { name: "Bread", price: 60, emoji: "🍞", cat: "necessities" },
+            { name: "Milk", price: 95, emoji: "🥛", cat: "necessities" },
+            { name: "Water Case", price: 250, emoji: "💧", cat: "necessities" },
+            { name: "Vitamin Pack", price: 1200, emoji: "💊", cat: "necessities" }
+        ];
+
+        var stocks = [
+            { id: 0, name: "Izyan Tech", price: 1500, emoji: "🚀" },
+            { id: 1, name: "Global Fruit", price: 450, emoji: "🍎" },
+            { id: 2, name: "Cloud Bank", price: 3200, emoji: "🏦" },
+            { id: 3, name: "Eco Energy", price: 800, emoji: "🍃" }
+        ];
+
+        function updateUI() {
+            var formattedMoney = "Balance: ₱" + balance.toLocaleString();
+            document.getElementById("top_balance").innerText = formattedMoney;
+            document.getElementById("mid_balance").innerText = formattedMoney;
+
+            var stockDiv = document.getElementById("stock_display");
+            stockDiv.innerHTML = "";
+            stocks.forEach(function(s) {
+                stockDiv.innerHTML += "<div class=\"product_card\">" +
+                    "<div class=\"product_image\">" + s.emoji + "</div>" +
+                    "<h3>" + s.name + "</h3>" +
+                    "<p class=\"product_price\">₱" + s.price.toLocaleString() + "</p>" +
+                    "<button class=\"button_buy\" onclick=\"buyStock(" + s.id + ")\">Invest</button>" +
+                "</div>";
+            });
+
+            var invUl = document.getElementById("inventory_list");
+            invUl.innerHTML = inventory.length === 0 ? "<li>No items purchased.</li>" : "";
+            inventory.forEach(function(item, index) {
+                var sellBtn = "";
+                if (item.type === "stock") {
+                    sellBtn = "<button class=\"button_buy button_sell\" onclick=\"sellStock(" + index + ")\">Sell</button>";
+                }
+                var boughtText = "";
+                if (item.boughtAt) {
+                    boughtText = "(Bought at: ₱" + item.boughtAt.toLocaleString() + ")";
+                }
+                invUl.innerHTML += "<li><span>" + item.emoji + " <strong>" + item.name + "</strong> " + boughtText + "</span> " + sellBtn + "</li>";
+            });
+        }
+
+        function filterMall(category, button) {
+            var allFilters = document.querySelectorAll(".filter_button");
+            allFilters.forEach(function(b) { b.classList.remove("active"); });
+            button.classList.add("active");
+
+            var mallDiv = document.getElementById("mall_display");
+            mallDiv.innerHTML = "";
+            mallData.forEach(function(item) {
+                if (category === "all" || item.cat === category) {
+                    mallDiv.innerHTML += "<div class=\"product_card\">" +
+                        "<div class=\"product_image\">" + item.emoji + "</div>" +
+                        "<h3>" + item.name + "</h3>" +
+                        "<p class=\"product_price\">₱" + item.price.toLocaleString() + "</p>" +
+                        "<button class=\"button_buy\" onclick=\"buyItem('" + item.name + "', " + item.price + ", '" + item.emoji + "')\">Buy Now</button>" +
+                    "</div>";
+                }
+            });
+        }
+
+        function buyItem(name, price, emoji) {
+            if (balance >= price) {
+                balance = balance - price;
+                inventory.push({ name: name, emoji: emoji, type: "item" });
+                updateUI();
+            } else {
+                alert("Insufficient funds!");
+            }
+        }
+
+        function buyStock(id) {
+            var s = stocks[id];
+            if (balance >= s.price) {
+                balance = balance - s.price;
+                inventory.push({ name: s.name, emoji: s.emoji, type: "stock", boughtAt: s.price, stockRefId: id });
+                updateUI();
+            } else {
+                alert("Not enough money!");
+            }
+        }
+
+        function sellStock(index) {
+            var item = inventory[index];
+            balance = balance + stocks[item.stockRefId].price;
+            inventory.splice(index, 1);
+            updateUI();
+        }
+
+        setInterval(function() {
+            stocks.forEach(function(s) {
+                var change = Math.floor(Math.random() * 201) - 100;
+                s.price = s.price + change;
+                if (s.price < 10) { s.price = 10; }
+            });
+            updateUI();
+        }, 3000);
+
+        filterMall("all", document.querySelector(".filter_button"));
+        updateUI();
+    </script>
+</body>
+</html>

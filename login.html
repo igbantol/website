@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Izyan"/>
+    <meta name="keywords" content="Login, Izyan's Corner"/>
+    <meta name="description" content="A Login page for Izyan's Corner"/>
+    <meta name="revised" content="2026-02-15">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izyan's Corner | Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header p {
+            font-style: italic;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .login_card {
+            background-color: white;
+            padding: 40px 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .login_card h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #000;
+        }
+
+        .form_group {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input::placeholder {
+            color: #d1d1d1;
+        }
+
+        input:focus {
+            border-color: #8b5cf6;
+        }
+
+        .button_submit {
+            width: 80%;
+            padding: 12px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(to right, #8b5cf6, #22d3ee);
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: ease 0.3s;
+        }
+
+        .button_submit:hover {
+            transform: scale(1.05);
+        }
+
+        .footer_line {
+            margin-top: 40px;
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .footer_line a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer_line a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>😎 Izyan's Corner</h1>
+        <p>Where fun doesn't end</p>
+    </div>
+
+    <div class="login_card">
+        <h2>Welcome Back!</h2>
+        
+        <form action="#">
+            <div class="form_group">
+                <input type="email" placeholder="Email Address" required>
+            </div>
+            <div class="form_group">
+                <input type="password" placeholder="Password" required>
+            </div>
+            
+            <button type="submit" class="button_submit">Enter Izyan's Corner</button>
+        </form>
+
+        <div class="footer_line">
+            New to my website? <a href="signup.html">Create Account</a>
+        </div>
+    </div>
+
+</body>
+</html>
